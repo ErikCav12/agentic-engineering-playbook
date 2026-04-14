@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Agentic Engineering Playbook — BetterBrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2ECDE;
+    --paper-2:#EAE2CE;
+    --rule:#1a1a1a;
+    --ink:#141210;
+    --ink-2:#3b352d;
+    --ink-3:#6e655a;
+    --accent:#B13A1B;    /* oxblood / burnt sienna */
+    --accent-2:#2C4A3E;  /* deep forest, secondary */
+    --highlight:#F5E9A8; /* aged paper highlight */
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --serif:'Fraunces', 'Times New Roman', serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-optical-sizing:auto;font-variation-settings:"SOFT" 30,"WONK" 0;-webkit-font-smoothing:antialiased}
+  body{
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(177,58,27,.06), transparent 35%),
+      radial-gradient(circle at 88% 92%, rgba(44,74,62,.05), transparent 40%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.05  0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(177,58,27,.3)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* Layout */
+  .frame{display:grid;grid-template-columns:260px minmax(0,1fr);gap:72px;max-width:1320px;margin:0 auto;padding:56px 64px 120px}
+  @media (max-width:980px){.frame{grid-template-columns:1fr;padding:32px 24px 80px;gap:40px}.toc{position:static!important}}
+
+  /* Sidebar / TOC */
+  aside.toc{position:sticky;top:40px;align-self:start;border-right:1px solid rgba(20,18,16,.15);padding-right:24px}
+  .mast{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);margin-bottom:28px;display:flex;justify-content:space-between}
+  .mast .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px}
+  .toc h4{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin:0 0 14px}
+  .toc ol{list-style:none;padding:0;margin:0;counter-reset:toc}
+  .toc ol li{counter-increment:toc;padding:7px 0;border-top:1px solid rgba(20,18,16,.08);display:flex;gap:14px;font-size:13.5px;line-height:1.35}
+  .toc ol li:first-child{border-top:0}
+  .toc ol li::before{content:"0" counter(toc);font-family:var(--mono);font-size:10px;color:var(--ink-3);padding-top:4px}
+  .toc ol li a{color:var(--ink);border:0}
+  .toc ol li a:hover{color:var(--accent)}
+  .toc .meta{margin-top:36px;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3)}
+
+  /* Main column */
+  main{min-width:0}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+  .kicker::after{content:"";flex:1;height:1px;background:rgba(20,18,16,.2)}
+
+  h1.title{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(54px,7.5vw,108px);
+    line-height:.92;
+    letter-spacing:-.035em;
+    margin:0 0 32px;
+    font-variation-settings:"SOFT" 50,"WONK" 1,"opsz" 144;
+  }
+  h1.title em{font-style:italic;font-weight:400;color:var(--accent)}
+  .deck{font-size:22px;line-height:1.45;max-width:66ch;color:var(--ink-2);font-weight:300;margin:0 0 56px;border-left:3px solid var(--accent);padding-left:24px}
+
+  /* Byline strip */
+  .byline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0;margin-bottom:80px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+  .byline div span{display:block;color:var(--ink-3);font-size:9px;margin-bottom:4px}
+
+  /* Sections */
+  section{margin:0 0 110px;scroll-margin-top:40px}
+  .sec-head{display:grid;grid-template-columns:80px 1fr;gap:28px;align-items:baseline;margin-bottom:40px;padding-bottom:18px;border-bottom:1px solid rgba(20,18,16,.2)}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:14px}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 144}
+  .sec-head h2 em{font-style:italic;color:var(--accent)}
+  .sec-sub{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--ink-3);margin-top:10px}
+
+  .prose{max-width:70ch;font-size:17.5px;line-height:1.62;color:var(--ink-2)}
+  .prose p{margin:0 0 1.1em}
+  .prose p.lede::first-letter{
+    font-family:var(--serif);font-weight:400;font-size:5.6em;line-height:.82;float:left;padding:8px 12px 0 0;color:var(--accent);font-variation-settings:"opsz" 144,"SOFT" 100
+  }
+  .prose strong{font-weight:600;color:var(--ink)}
+
+  /* Pull quote */
+  .pull{
+    margin:56px 0;padding:40px 0 40px 0;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-.015em;
+    color:var(--ink);
+    font-variation-settings:"opsz" 144,"SOFT" 50
+  }
+  .pull::before{content:"“";font-size:2em;color:var(--accent);line-height:0;vertical-align:-.35em;margin-right:.1em}
+  .pull cite{display:block;margin-top:22px;font-family:var(--mono);font-size:11px;font-style:normal;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+
+  /* Matrix table */
+  .matrix-wrap{margin:16px 0;border:1px solid var(--rule);background:var(--paper);overflow:auto;box-shadow:8px 8px 0 rgba(20,18,16,.08)}
+  table.matrix{width:100%;min-width:1720px;border-collapse:collapse;font-size:12px;line-height:1.5}
+  table.matrix thead th{
+    background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-weight:500;
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    padding:16px 14px;text-align:left;vertical-align:top;
+    border-right:1px solid rgba(242,236,222,.12)
+  }
+  table.matrix thead th:first-child{background:var(--accent)}
+  table.matrix th.row-label{
+    background:var(--paper-2);color:var(--ink);font-family:var(--mono);
+    font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+    padding:18px 14px;text-align:left;vertical-align:top;width:150px;
+    border-right:1px solid var(--rule);border-top:1px solid rgba(20,18,16,.15)
+  }
+  table.matrix td{
+    padding:16px 14px;vertical-align:top;color:var(--ink-2);
+    border-top:1px solid rgba(20,18,16,.15);
+    border-right:1px solid rgba(20,18,16,.08);
+    font-family:var(--serif);font-weight:400
+  }
+  table.matrix td code{font-family:var(--mono);font-size:11px;background:var(--paper-2);padding:1px 5px;border:1px solid rgba(20,18,16,.1);color:var(--ink)}
+  table.matrix tbody tr:hover td{background:rgba(245,233,168,.25)}
+  .matrix-legend{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--ink-3);margin-top:14px;display:flex;justify-content:space-between}
+
+  /* Folder tree */
+  .tree{
+    background:var(--ink);color:#e8e0cf;
+    font-family:var(--mono);font-size:13px;line-height:1.75;
+    padding:40px 44px;border:1px solid var(--rule);
+    box-shadow:10px 10px 0 rgba(177,58,27,.25);
+    overflow:auto;position:relative;
+    white-space:pre;tab-size:2
+  }
+  .tree::before{
+    content:"~/project/.ai";position:absolute;top:14px;right:18px;
+    font-size:10px;color:#8b8273;letter-spacing:.1em
+  }
+  .tree .c{color:#8b8273}
+  .tree .d{color:#F5E9A8;font-weight:500}
+  .tree .f{color:#e8e0cf}
+  .tree .a{color:#E27A5C}
+  .tree .sk{color:#9FBFA8}
+
+  /* Risk cards */
+  .risks{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--rule);background:var(--paper-2)}
+  @media (max-width:760px){.risks{grid-template-columns:1fr}}
+  .risk{padding:28px 30px;border-right:1px solid rgba(20,18,16,.15);border-bottom:1px solid rgba(20,18,16,.15);position:relative}
+  .risk:nth-child(2n){border-right:0}
+  .risk .rnum{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.2em;margin-bottom:10px}
+  .risk h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+  .risk p{margin:0 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .risk .fix{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-2)}
+  .risk .fix b{color:var(--ink);font-weight:600;margin-right:6px}
+
+  /* Weeks */
+  .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  @media (max-width:860px){.weeks{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.weeks{grid-template-columns:1fr}}
+  .week{padding:28px 24px;border-right:1px solid rgba(20,18,16,.15);position:relative}
+  .week:last-child{border-right:0}
+  .week .wn{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+  .week .wt{font-family:var(--serif);font-style:italic;font-size:32px;line-height:1;color:var(--accent);margin:8px 0 14px;font-variation-settings:"opsz" 144}
+  .week h5{font-family:var(--serif);font-weight:500;font-size:18px;margin:0 0 10px;letter-spacing:-.01em}
+  .week ul{margin:0;padding-left:16px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+  .week ul li{margin-bottom:5px}
+
+  /* Tool stack */
+  .tools{display:grid;grid-template-columns:140px 1fr;gap:0}
+  .tools .row{display:contents}
+  .tools .row > .stage{
+    padding:22px 0;border-top:1px solid rgba(20,18,16,.2);
+    font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)
+  }
+  .tools .row > .picks{padding:22px 0 22px 24px;border-top:1px solid rgba(20,18,16,.2);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+  .tools .row:last-child > *{border-bottom:1px solid rgba(20,18,16,.2)}
+  .tools code{font-family:var(--mono);font-size:12px;background:var(--paper-2);padding:1px 6px;border:1px solid rgba(20,18,16,.12);color:var(--ink)}
+
+  /* Walkthrough */
+  .wk-intro{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--paper-2);margin-bottom:48px}
+  @media (max-width:760px){.wk-intro{grid-template-columns:1fr}}
+  .wk-intro > div{padding:24px 28px;border-right:1px solid rgba(20,18,16,.15)}
+  .wk-intro > div:last-child{border-right:0}
+  .wk-intro .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  .wk-intro .val{font-family:var(--serif);font-size:18px;line-height:1.35;color:var(--ink)}
+  .wk-intro .val em{color:var(--accent);font-style:italic}
+
+  .phase{display:grid;grid-template-columns:110px 1fr;gap:32px;padding:36px 0;border-top:1px solid rgba(20,18,16,.2);position:relative}
+  .phase:last-child{border-bottom:1px solid rgba(20,18,16,.2)}
+  .phase .pnum{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--accent);padding-top:6px}
+  .phase .pnum .big{display:block;font-family:var(--serif);font-style:italic;font-size:44px;color:var(--ink);line-height:.9;margin-top:6px;font-variation-settings:"opsz" 144}
+  .phase h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+  .phase .who{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--ink-3);margin-bottom:16px}
+  .phase p{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin:0 0 14px;max-width:62ch}
+  .phase .art{
+    margin-top:14px;background:var(--ink);color:#e8e0cf;font-family:var(--mono);
+    font-size:12px;line-height:1.65;padding:18px 22px;border-left:3px solid var(--accent);
+    white-space:pre-wrap;overflow-x:auto
+  }
+  .phase .art .k{color:#E27A5C}
+  .phase .art .g{color:#9FBFA8}
+  .phase .art .c{color:#8b8273}
+  .phase .out{display:flex;gap:14px;margin-top:14px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);flex-wrap:wrap}
+  .phase .out span{border:1px solid rgba(20,18,16,.25);padding:5px 10px;background:var(--paper)}
+  .phase .out span b{color:var(--accent-2);font-weight:600;margin-right:6px}
+
+  /* Anthropic primitives */
+  .prim{display:grid;grid-template-columns:60px 1fr 160px;gap:24px;padding:26px 0;border-top:1px solid rgba(20,18,16,.2);align-items:start}
+  .prim:last-child{border-bottom:1px solid rgba(20,18,16,.2)}
+  .prim .pn{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--accent);padding-top:5px}
+  .prim h4{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+  .prim h4 code{font-family:var(--mono);font-size:14px;background:var(--paper-2);padding:2px 8px;border:1px solid rgba(20,18,16,.15);color:var(--accent);font-weight:500;margin-left:8px;vertical-align:2px}
+  .prim p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:60ch}
+  .prim .lands{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-2)}
+  .prim .lands b{color:var(--ink);font-weight:600;display:block;margin-bottom:4px;font-size:9px;letter-spacing:.2em;color:var(--ink-3)}
+  .prim .chip{justify-self:end;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);text-align:right;padding-top:8px;line-height:1.5}
+  .prim .chip span{display:inline-block;border:1px solid rgba(20,18,16,.3);padding:3px 8px;margin:0 0 4px;background:var(--paper-2);color:var(--ink)}
+  @media (max-width:760px){.prim{grid-template-columns:50px 1fr}.prim .chip{grid-column:2;justify-self:start;text-align:left;padding-top:4px}}
+
+  /* Footer */
+  footer{margin-top:120px;padding-top:32px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  footer .mk{color:var(--accent)}
+
+  /* Reveal */
+  @media (prefers-reduced-motion:no-preference){
+    section,.byline,.matrix-wrap,.tree,.risks,.weeks{opacity:0;transform:translateY(14px);animation:rise .9s .1s forwards cubic-bezier(.2,.7,.2,1)}
+    section:nth-of-type(2){animation-delay:.18s}
+    section:nth-of-type(3){animation-delay:.25s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <aside class="toc">
+    <div class="mast"><span><span class="dot"></span>BetterBrain</span><span>MMXXVI</span></div>
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#intro">The shift</a></li>
+      <li><a href="#matrix">The workflow matrix</a></li>
+      <li><a href="#folder">The .ai folder</a></li>
+      <li><a href="#risks">Shortcomings</a></li>
+      <li><a href="#rollout">Four-week rollout</a></li>
+      <li><a href="#tools">Tooling by stage</a></li>
+      <li><a href="#walkthrough">Worked example</a></li>
+      <li><a href="#anthropic">Anthropic primitives</a></li>
+    </ol>
+    <div class="meta">
+      Vol. I / Issue 01<br>
+      Internal distribution<br>
+      Rev. 2026.04.14<br><br>
+      Est. read: 14 min
+    </div>
+  </aside>
+
+  <main>
+
+    <div class="kicker">An internal field guide / for engineers who build systems that build software</div>
+
+    <h1 class="title">The Agentic<br>Engineering <em>Playbook</em>.</h1>
+
+    <p class="deck">A repeatable, auditable loop for AI-assisted software delivery at BetterBrain. The models are commodity. The harness around them is the product.</p>
+
+    <div class="byline">
+      <div><span>Authored for</span>BetterBrain Eng.</div>
+      <div><span>Methodology</span>Spec-driven + TDD</div>
+      <div><span>Cadence</span>Define→Ship loop</div>
+      <div><span>Status</span>Draft v0.1</div>
+    </div>
+
+    <!-- 01 INTRO -->
+    <section id="intro">
+      <div class="sec-head">
+        <div class="sec-num">§ 01</div>
+        <div>
+          <h2>From <em>assistant</em> to harness.</h2>
+          <div class="sec-sub">The shift we are actually making</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p class="lede">For two years, most teams treated AI coding as autocomplete with ambition. A developer typed, a model guessed, a human edited. The productivity gain was real but shallow, and it plateaued the moment the task left a single file.</p>
+        <p>The teams pulling ahead in 2026 are doing something different. They are no longer prompting models to write code. They are building <strong>deterministic workflow engines</strong> that orchestrate bounded agents through phases they cannot skip: specify, plan, build, review, verify, ship. The AI does creative work inside guardrails. Git is the state store. Skills are version-controlled markdown. Humans hold the gates that matter.</p>
+        <p>This playbook is BetterBrain's version of that system. It is opinionated on purpose. Follow the loop, read the matrix, own your skills, and resist the temptation to let the agent do the reviewing as well as the writing.</p>
+      </div>
+
+      <div class="pull">
+        You are not a developer who uses AI tools. You are an engineer who builds systems that build software.
+        <cite>— Owain Lewis, Micro-Agent Architecture</cite>
+      </div>
+    </section>
+
+    <!-- 02 MATRIX -->
+    <section id="matrix">
+      <div class="sec-head">
+        <div class="sec-num">§ 02</div>
+        <div>
+          <h2>The workflow <em>×</em> domain matrix.</h2>
+          <div class="sec-sub">Read left→right as chronology. Read top→bottom as specialism.</div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom:32px">
+        <p>Every row is a domain. Every column is a phase of the loop. Each cell names the agent, skill, or tool BetterBrain uses at that intersection today. When an intersection feels wrong in practice, the fix is to update the skill, not the code.</p>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Define<br><span style="opacity:.55;font-size:9px">Brainstorm / Research / Intent / Scope</span></th>
+              <th>Plan<br><span style="opacity:.55;font-size:9px">Onboard / Architect / Decompose</span></th>
+              <th>Build<br><span style="opacity:.55;font-size:9px">TDD + Code gen</span></th>
+              <th>Review</th>
+              <th>Test</th>
+              <th>Iterate<br><span style="opacity:.55;font-size:9px">Self-heal</span></th>
+              <th>Ship</th>
+              <th>Close-out<br><span style="opacity:.55;font-size:9px">Retro / Capture</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="row-label">Frontend</th>
+              <td><code>brainstorming</code> for feature direction. <code>research</code> for competitive UI patterns. <code>human-centred-design</code> for scan-act design.</td>
+              <td><code>onboard</code> to rebuild project context. <code>frontend-design</code> for aesthetic direction. Design tokens in <code>.ai/context/design-system.md</code>.</td>
+              <td><code>implement</code> drives the plan. <code>tdd</code> gates every component. <code>craft</code> reviews for stale closures, leaky abstractions.</td>
+              <td><code>code-review</code> as record. <code>code-review-critical</code> on anything user-facing. <code>craft</code> for readability.</td>
+              <td><code>playwright-testing</code> for real browser flows. <code>build-review-interface</code> when humans must label output.</td>
+              <td><code>systematic-debug</code> before any fix. <code>fix-the-things</code> for lint/type/test sweeps. Five-attempt cap.</td>
+              <td><code>compushar</code> for commit→push→PR. Feature flag on rollout. Human owns the merge.</td>
+              <td><code>sprint-wrap</code> + <code>capture</code> for learnings. <code>handoff-test</code> so the next session picks it up cold.</td>
+            </tr>
+            <tr>
+              <th class="row-label">Architecture</th>
+              <td><code>research</code> for prior art. <code>intent</code> to lock WANT / DON'T / ENSURE before any lines. <code>ai-scoping</code> when a client is watching.</td>
+              <td><code>onboard</code> first, always. <code>architecture-diagram</code> and <code>excalidraw</code> to make the shape visible. ADR template in <code>.ai/templates/</code>.</td>
+              <td>Claude Code (1M context) for cross-cutting refactors. <code>craft</code> enforces pragmatic tradeoffs.</td>
+              <td><code>code-review-critical</code> adversarial pass. <code>document-review</code> on the spec before build resumes.</td>
+              <td>Integration + contract tests. mirrord for live K8s. Performance budgets defined upstream.</td>
+              <td><code>systematic-debug</code> four-phase. Human escalation on any ambiguous tradeoff.</td>
+              <td><code>sync-docs</code> propagates the decision. <code>compushar</code> for the PR. ADR written same day.</td>
+              <td><code>capture</code> the non-obvious. <code>sprint-wrap</code> at cycle end. Update skills where drift was found.</td>
+            </tr>
+            <tr>
+              <th class="row-label">Backend</th>
+              <td><code>brainstorming</code> for service shape. <code>research</code> on failure modes. <code>intent</code> before touching contracts.</td>
+              <td><code>onboard</code> before anything. Decompose into thin vertical slices. Each task ~100 lines, ordered by dependency.</td>
+              <td><code>implement</code> + <code>tdd</code>. <code>craft</code> for naming, coupling, side effects.</td>
+              <td><code>code-review</code> on every PR. <code>code-review-critical</code> on auth, money, migrations.</td>
+              <td><code>tdd</code> RED→GREEN→REFACTOR. 80/15/5 pyramid. Beyoncé Rule enforced.</td>
+              <td><code>systematic-debug</code> for root cause. <code>fix-the-things</code> for red CI. Never relax the failing test.</td>
+              <td><code>compushar</code>. <code>sync-docs</code> for anything cross-service. Atomic commits.</td>
+              <td><code>capture</code> + <code>sprint-wrap</code>. <code>handoff-test</code> on the artifact the next engineer inherits.</td>
+            </tr>
+            <tr>
+              <th class="row-label">QA &amp; test</th>
+              <td><code>error-analysis</code> to enumerate failure modes from real traces. Test strategy rides in the spec.</td>
+              <td><code>onboard</code> to understand the feature boundary. Acceptance criteria attached to each task.</td>
+              <td><code>tdd</code> with separate subagents per phase to prevent context pollution.</td>
+              <td><code>code-review-critical</code> on test quality, not just presence.</td>
+              <td><code>playwright-testing</code> for real browser. <code>build-review-interface</code> for human labelling workflows.</td>
+              <td><code>fix-the-things</code> + <code>systematic-debug</code>. Flaky tests quarantined, not retried.</td>
+              <td><code>compushar</code>. Green suite gates merge.</td>
+              <td><code>capture</code> every new failure mode as a regression test fixture.</td>
+            </tr>
+            <tr>
+              <th class="row-label">DevOps</th>
+              <td><code>research</code> for infra patterns. Pipeline requirements captured in the spec.</td>
+              <td><code>onboard</code> to read existing pipelines. <code>architecture-diagram</code> for the data plane.</td>
+              <td><code>implement</code> drives IaC generation. Pipeline definitions versioned.</td>
+              <td><code>code-review-critical</code> on anything touching secrets or network. Dependency audit automated.</td>
+              <td><code>playwright-testing</code> for deploy smoke tests. Canary and shadow deploys.</td>
+              <td><code>fix-the-things</code> + <code>systematic-debug</code> for CI self-heal. Human approves any retry that mutates infra.</td>
+              <td><code>compushar</code>. Staged rollouts. Rollback rehearsed, not assumed.</td>
+              <td><code>sprint-wrap</code> on every incident. <code>capture</code> the runbook update.</td>
+            </tr>
+            <tr style="background:rgba(177,58,27,.04)">
+              <th class="row-label" style="color:var(--accent)">Evals &amp; quality</th>
+              <td><code>error-analysis</code> builds the failure-mode taxonomy from real traces. Non-negotiable for any AI feature.</td>
+              <td><code>eval-driven-development</code> designs the pipeline before a line of product code. <code>eval-audit</code> on anything inherited.</td>
+              <td><code>write-judge-prompt</code> for subjective criteria. <code>generate-synthetic-data</code> to seed the eval set.</td>
+              <td><code>validate-evaluator</code> calibrates the judge against human labels. No trusted judge, no review of record.</td>
+              <td><code>evaluate-rag</code> where retrieval is involved. Four-layer test suite: unit / integration / E2E / trajectory.</td>
+              <td><code>eval-audit</code> when the score drifts. Tune dataset and judge before tuning the product.</td>
+              <td>Release gated on eval score, not just green CI. Score persisted alongside the build.</td>
+              <td><code>capture</code> every production miss back into the eval set. The set grows with every incident.</td>
+            </tr>
+            <tr style="background:rgba(44,74,62,.05)">
+              <th class="row-label" style="color:var(--accent-2)">Client delivery</th>
+              <td><code>ai-scoping</code>, <code>ai-strategy-deliverable</code>, <code>intent-interview</code>. Client problem captured before any slide is touched.</td>
+              <td><code>onboard</code> between sessions. <code>research</code> for context. <code>roadmap-review</code> to sequence the engagement.</td>
+              <td><code>pptx</code>, <code>frontend-slides</code>, <code>internal-comms</code>, <code>cv-builder</code> and <code>cover-letter</code> where relevant.</td>
+              <td><code>ai-writing-check</code> removes AI tells. <code>comms-voice</code> applies house voice. <code>document-review</code> on every draft.</td>
+              <td>Walk it past a non-technical stakeholder. If they can't repeat the point, it fails the <code>handoff-test</code>.</td>
+              <td><code>document-review</code> rewrites the weak sections. <code>ai-writing-check</code> re-runs after every edit.</td>
+              <td><code>compushar</code> for code-backed deliverables. <code>sync-docs</code> mirrors decisions to the repo.</td>
+              <td><code>sprint-wrap</code> with the engagement lead. <code>capture</code> what surprised the client.</td>
+            </tr>
+            <tr>
+              <th class="row-label">Skills repo</th>
+              <td><code>capture</code> surfaces the pattern. <code>skill-creator</code> structures it.</td>
+              <td><code>onboard</code> validates the skill survives a fresh session. Skills stored in <code>.ai/skills/</code>.</td>
+              <td><code>skill-creator</code> writes the SKILL.md. Keep under 500 lines.</td>
+              <td>PR review of the skill same as code. Anti-rationalisation tables required.</td>
+              <td>Used in a real session as the test. If the agent still shortcuts, the skill is broken.</td>
+              <td><code>capture</code> + skill edit. The rule: fix the workflow, not the code.</td>
+              <td>Commit the skill. It ships with the repo.</td>
+              <td><code>sprint-wrap</code> reviews which skills fired and which sat unused.</td>
+            </tr>
+            <tr>
+              <th class="row-label">Docs</th>
+              <td><code>research</code> for external synthesis. ADR + spec templates in <code>.ai/templates/</code>.</td>
+              <td><code>onboard</code> reads existing docs before writing new ones.</td>
+              <td>Inline docs alongside code. API docs fall out of contract-first design.</td>
+              <td><code>document-review</code> + <code>ai-writing-check</code> on every doc PR.</td>
+              <td>Doc build verified in CI. Broken-link checks.</td>
+              <td><code>sync-docs</code> when decisions drift. Doc failures returned to the agent like code failures.</td>
+              <td><code>sync-docs</code> publishes the final form. Docs ship with the release.</td>
+              <td><code>handoff-test</code>: can a naive reader pick this up cold? If not, rewrite.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="matrix-legend">
+        <span>Fig. 01 / workflow × domain</span>
+        <span>Cells name agents, skills, or tools — not outcomes.</span>
+      </div>
+    </section>
+
+    <!-- 03 FOLDER -->
+    <section id="folder">
+      <div class="sec-head">
+        <div class="sec-num">§ 03</div>
+        <div>
+          <h2>The <em>.ai</em> folder.</h2>
+          <div class="sec-sub">One directory. Version controlled. The whole harness.</div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom:32px">
+        <p>Everything the agent needs to behave like a BetterBrain engineer lives under one root. Skills are markdown. Personas are markdown. Context is markdown. If you cannot <code>git diff</code> it, it does not belong in the harness.</p>
+      </div>
+
+<div class="tree"><span class="c"># repository root</span>
+<span class="d">.ai/</span>
+├── <span class="d">skills/</span>                                       <span class="c"># mirrored from ~/.claude/skills/, loaded on demand</span>
+│   ├── <span class="d">define/</span>                                    <span class="c"># figure out what's worth building</span>
+│   │   ├── <span class="sk">brainstorming/</span>                       <span class="c"># divergent then convergent, before any code</span>
+│   │   ├── <span class="sk">research/</span>                            <span class="c"># ACE phase 1, structured findings for planning</span>
+│   │   ├── <span class="sk">intent/</span>                              <span class="c"># six primitives WANT DON'T LIKE FOR ENSURE TRUST</span>
+│   │   ├── <span class="sk">intent-interview/</span>                    <span class="c"># guided version when scope is still molten</span>
+│   │   ├── <span class="sk">ai-scoping/</span>                          <span class="c"># internal alignment doc for client scoping calls</span>
+│   │   ├── <span class="sk">ai-strategy-deliverable/</span>             <span class="c"># memo plus PRD plus roadmap plus deck package</span>
+│   │   └── <span class="sk">idea-to-launch/</span>                      <span class="c"># zero to one sprint, IDEO plus V-diagram</span>
+│   ├── <span class="d">plan/</span>                                     <span class="c"># translate intent into a buildable shape</span>
+│   │   ├── <span class="sk">onboard/</span>                             <span class="c"># rebuild full project context in a fresh session</span>
+│   │   ├── <span class="sk">architecture-diagram/</span>                <span class="c"># clean HTML diagrams from codebase analysis</span>
+│   │   ├── <span class="sk">excalidraw/</span>                          <span class="c"># architecture as versioned excalidraw files</span>
+│   │   ├── <span class="sk">roadmap-review/</span>                      <span class="c"># capacity, sequencing, dependency checks</span>
+│   │   └── <span class="sk">notion-spec-to-implementation/</span>       <span class="c"># spec pages into a concrete task list</span>
+│   ├── <span class="d">build/</span>                                    <span class="c"># the actual implementation loop</span>
+│   │   ├── <span class="sk">implement/</span>                           <span class="c"># execute an approved plan step by step</span>
+│   │   ├── <span class="sk">tdd/</span>                                 <span class="c"># RED GREEN REFACTOR, framework agnostic</span>
+│   │   └── <span class="sk">craft/</span>                               <span class="c"># Clean Code and Pragmatic Programmer lens, practical</span>
+│   ├── <span class="d">review/</span>                                   <span class="c"># what separates done from shipped</span>
+│   │   ├── <span class="sk">code-review/</span>                         <span class="c"># standard review with test execution</span>
+│   │   ├── <span class="sk">code-review-critical/</span>                <span class="c"># adversarial pass, find what will break in prod</span>
+│   │   ├── <span class="sk">document-review/</span>                     <span class="c"># refine spec or plan before next workflow step</span>
+│   │   └── <span class="sk">ai-writing-check/</span>                    <span class="c"># strip AI tells from any prose artifact</span>
+│   ├── <span class="d">test/</span>                                     <span class="c"># proof in the browser and in the pipeline</span>
+│   │   ├── <span class="sk">playwright-testing/</span>                  <span class="c"># real user flows, golden paths, responsive checks</span>
+│   │   └── <span class="sk">build-review-interface/</span>              <span class="c"># annotation UI when humans must label traces</span>
+│   ├── <span class="d">iterate/</span>                                  <span class="c"># bounded self-heal, never unbounded</span>
+│   │   ├── <span class="sk">systematic-debug/</span>                    <span class="c"># four phase, root cause before any fix</span>
+│   │   └── <span class="sk">fix-the-things/</span>                      <span class="c"># kill all lint, type, test failures systematically</span>
+│   ├── <span class="d">evals/</span>                                    <span class="c"># the row the old playbook was missing</span>
+│   │   ├── <span class="sk">error-analysis/</span>                      <span class="c"># failure mode taxonomy from real traces</span>
+│   │   ├── <span class="sk">eval-driven-development/</span>             <span class="c"># design the eval pipeline before the product</span>
+│   │   ├── <span class="sk">write-judge-prompt/</span>                  <span class="c"># LLM as judge for subjective criteria</span>
+│   │   ├── <span class="sk">validate-evaluator/</span>                  <span class="c"># calibrate judge against human labels</span>
+│   │   ├── <span class="sk">eval-audit/</span>                          <span class="c"># audit an inherited or drifting eval system</span>
+│   │   ├── <span class="sk">evaluate-rag/</span>                        <span class="c"># retrieval and generation quality for RAG</span>
+│   │   └── <span class="sk">generate-synthetic-data/</span>             <span class="c"># seed the eval set when real data is sparse</span>
+│   ├── <span class="d">ship/</span>                                     <span class="c"># the last mile, humans still in the loop</span>
+│   │   ├── <span class="sk">compushar/</span>                           <span class="c"># commit push and open PR in one move</span>
+│   │   └── <span class="sk">sync-docs/</span>                           <span class="c"># propagate decisions across CLAUDE.md and docs</span>
+│   ├── <span class="d">closeout/</span>                                 <span class="c"># the column the old playbook was missing</span>
+│   │   ├── <span class="sk">sprint-wrap/</span>                         <span class="c"># retro and learning capture at cycle end</span>
+│   │   ├── <span class="sk">capture/</span>                             <span class="c"># persist session learnings for future runs</span>
+│   │   └── <span class="sk">handoff-test/</span>                        <span class="c"># naive reader self containedness audit</span>
+│   └── <span class="d">client-delivery/</span>                          <span class="c"># the track the old playbook ignored entirely</span>
+│       ├── <span class="sk">pptx/</span>                                <span class="c"># .pptx in and out, decks that ship</span>
+│       ├── <span class="sk">frontend-slides/</span>                     <span class="c"># animation rich HTML presentations</span>
+│       ├── <span class="sk">internal-comms/</span>                      <span class="c"># status reports, leadership updates, 3P format</span>
+│       ├── <span class="sk">comms-voice/</span>                         <span class="c"># apply house voice to any written output</span>
+│       ├── <span class="sk">notion-meeting-intelligence/</span>         <span class="c"># pre-reads and agendas from Notion context</span>
+│       ├── <span class="sk">notion-research-documentation/</span>      <span class="c"># synthesise across workspace, publish back</span>
+│       ├── <span class="sk">notion-knowledge-capture/</span>            <span class="c"># turn chats into structured wiki pages</span>
+│       ├── <span class="sk">cv-builder/</span>                          <span class="c"># tailored CVs, docx out</span>
+│       └── <span class="sk">cover-letter/</span>                        <span class="c"># role tailored cover letters, pair with cv-builder</span>
+├── <span class="d">agents/</span>                    <span class="c"># specialist personas</span>
+│   ├── <span class="f">code-reviewer.md</span>
+│   ├── <span class="f">test-engineer.md</span>
+│   └── <span class="f">security-auditor.md</span>
+├── <span class="d">context/</span>                   <span class="c"># what the agent must know</span>
+│   ├── <span class="f">project-overview.md</span>
+│   ├── <span class="f">architecture.md</span>
+│   ├── <span class="f">conventions.md</span>
+│   └── <span class="f">design-system.md</span>
+├── <span class="d">specs/</span>                     <span class="c"># living feature specs</span>
+│   └── <span class="d">&lt;feature-name&gt;/</span>
+│       ├── <span class="f">requirement.md</span>     <span class="a">draft → in-review → approved → complete</span>
+│       └── <span class="d">tasks/</span>
+├── <span class="d">templates/</span>
+│   ├── <span class="f">spec.md</span>
+│   ├── <span class="f">adr.md</span>
+│   └── <span class="f">pr-description.md</span>
+└── <span class="d">references/</span>
+    ├── <span class="f">testing-patterns.md</span>
+    ├── <span class="f">security-checklist.md</span>
+    └── <span class="f">performance-checklist.md</span>
+
+<span class="f">CLAUDE.md</span>                      <span class="c"># root agent config</span>
+<span class="f">AGENTS.md</span>                      <span class="c"># universal agent guidance</span></div>
+    </section>
+
+    <!-- 04 RISKS -->
+    <section id="risks">
+      <div class="sec-head">
+        <div class="sec-num">§ 04</div>
+        <div>
+          <h2>What this <em>doesn't</em> solve.</h2>
+          <div class="sec-sub">Eight shortcomings we are choosing to accept, with eyes open.</div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom:32px">
+        <p>A playbook that only lists wins is a sales deck. These are the failure modes we have already seen at BetterBrain or in teams we trust. Each one has a mitigation, none has a cure.</p>
+      </div>
+
+      <div class="risks">
+        <div class="risk">
+          <div class="rnum">Risk 01</div>
+          <h4>Context rot in long sessions.</h4>
+          <p>Million-token windows do not mean million-token comprehension. Accuracy degrades well before the limit. Agents begin contradicting earlier decisions and forgetting the spec.</p>
+          <div class="fix"><b>Mitigation</b>fresh sessions per phase; persist state in <code>plan.md</code>, not the chat.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 02</div>
+          <h4>Iteration caps that mask real bugs.</h4>
+          <p>A 5-attempt self-heal loop can converge on code that passes the test while solving the wrong problem. The ceiling hides the smell.</p>
+          <div class="fix"><b>Mitigation</b>on hitting the cap, escalate to human. Never silently relax the test.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 03</div>
+          <h4>Skills drift.</h4>
+          <p>Skills written six months ago describe a codebase that no longer exists. Agents happily follow stale instructions with total confidence.</p>
+          <div class="fix"><b>Mitigation</b>skills are PRs; every refactor that invalidates one must update it in the same change.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 04</div>
+          <h4>Over-reliance on self-healing.</h4>
+          <p>If the pipeline always fixes itself, engineers stop reading failures. The signal disappears and the class of bugs that needs human judgement grows unchecked.</p>
+          <div class="fix"><b>Mitigation</b>track self-heal rate as a metric. A rising number is a warning, not a win.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 05</div>
+          <h4>Review fatigue.</h4>
+          <p>CodeRabbit plus Cursor BugBot plus Claude Code Review plus a human reviewer equals four opinions on every PR. Reviewers start rubber-stamping the ones they trust most.</p>
+          <div class="fix"><b>Mitigation</b>one automated review of record per PR. The others advise, they do not block.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 06</div>
+          <h4>Token and subscription sprawl.</h4>
+          <p>Parallel Cursor agents, Claude Code 1M context, CodeRabbit, Devin on call — per-engineer cost moves from $20 to $200+ fast, and procurement has not caught up.</p>
+          <div class="fix"><b>Mitigation</b>budget per repo; monthly tool audit; kill any tool whose skill does not reference it.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 07</div>
+          <h4>Brittle Playwright-MCP loops.</h4>
+          <p>Browser-agent loops are the most photogenic and the least reliable part of the stack. They break on auth, iframes, slow networks, and on any site with real security.</p>
+          <div class="fix"><b>Mitigation</b>use MCP browsers for smoke and happy paths. Keep deterministic Playwright for anything that must be green to ship.</div>
+        </div>
+        <div class="risk">
+          <div class="rnum">Risk 08</div>
+          <h4>Governance and audit gaps.</h4>
+          <p>Agents can read production logs, open PRs, and in some configurations run terraform. SOC 2 and our clients care who did what and when. "The agent did it" is not an answer.</p>
+          <div class="fix"><b>Mitigation</b>every agent action is logged to an immutable store under a service identity tied to a human owner.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 ROLLOUT -->
+    <section id="rollout">
+      <div class="sec-head">
+        <div class="sec-num">§ 05</div>
+        <div>
+          <h2>How a BetterBrain engineer <em>uses</em> this.</h2>
+          <div class="sec-sub">A four-week rollout for the engineer picking this up on a Monday.</div>
+        </div>
+      </div>
+
+      <div class="weeks">
+        <div class="week">
+          <div class="wn">Week 01</div>
+          <div class="wt">Foundation</div>
+          <h5>Stand up the harness.</h5>
+          <ul>
+            <li>Create the <code>.ai/</code> tree at repo root.</li>
+            <li>Write <code>CLAUDE.md</code> with stack, conventions, test strategy.</li>
+            <li>Install Osmani agent-skills. Customise three.</li>
+            <li>Turn on CodeRabbit for the org.</li>
+            <li>Commit the whole thing. Open a PR.</li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="wn">Week 02</div>
+          <div class="wt">Workflow</div>
+          <h5>Run one feature through the loop.</h5>
+          <ul>
+            <li>Pick a real but small feature.</li>
+            <li>Drive it with <code>/specify</code> → <code>/plan</code> → <code>/build</code>.</li>
+            <li>Enforce TDD via hooks or <code>--auto-test</code>.</li>
+            <li>Write your first persona: <code>code-reviewer.md</code>.</li>
+            <li>Keep notes on every friction point.</li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="wn">Week 03</div>
+          <div class="wt">Self-heal</div>
+          <h5>Close the loop on failures.</h5>
+          <ul>
+            <li>Add Playwright MCP to the project.</li>
+            <li>Wire CI failures into an agent via GitHub Action.</li>
+            <li>Set the iteration cap at five, not infinity.</li>
+            <li>Define the human escalation path. Put it in the skill.</li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="wn">Week 04</div>
+          <div class="wt">Refine</div>
+          <h5>Tune the harness, not the code.</h5>
+          <ul>
+            <li>Every repeated mistake becomes a skill edit.</li>
+            <li>Prune <code>CLAUDE.md</code>: delete what the agent already does right.</li>
+            <li>Measure: autonomous run length, first-try success, iterations per feature.</li>
+            <li>Share one learning at eng standup.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pull">
+        Fix the workflow, not the code. When an agent makes the same mistake twice, the bug is in the skill.
+        <cite>— House rule</cite>
+      </div>
+    </section>
+
+    <!-- 06 TOOLS -->
+    <section id="tools">
+      <div class="sec-head">
+        <div class="sec-num">§ 06</div>
+        <div>
+          <h2>Tooling <em>by stage</em>.</h2>
+          <div class="sec-sub">Current BetterBrain default stack. Revisit quarterly.</div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <div class="row"><div class="stage">Define</div><div class="picks">Claude Code in plan mode for brainstorming and spec authoring. GitHub Spec Kit for <code>/specify → /plan → /tasks</code>. Specs land in <code>.ai/specs/</code>.</div></div>
+        <div class="row"><div class="stage">Build</div><div class="picks">Cursor Composer for routine multi-file work. Claude Code for cross-cutting refactors and anything touching architecture. Aider for interactive pair sessions with auto-commit.</div></div>
+        <div class="row"><div class="stage">Review</div><div class="picks">CodeRabbit as the single review-of-record on every PR. Claude Code Review for deep architectural passes on hot spots. Qodo Merge where air-gapped is required.</div></div>
+        <div class="row"><div class="stage">Test</div><div class="picks">Playwright as the deterministic backbone. Playwright MCP and Stagehand for AI-driven exploration. Applitools for visual regression where it matters to clients.</div></div>
+        <div class="row"><div class="stage">Iterate</div><div class="picks">Claude Code <code>PostToolUse</code> hooks to rerun tests after every edit. Gitar.ai for CI pipeline self-heal. Cap at five attempts, then escalate.</div></div>
+        <div class="row"><div class="stage">Ship</div><div class="picks">GitHub CLI (<code>gh pr create</code>) from the agent. GitHub Actions for CI. Feature flags for staged rollout. Humans approve the merge. Always.</div></div>
+      </div>
+    </section>
+
+    <!-- 07 WALKTHROUGH -->
+    <section id="walkthrough">
+      <div class="sec-head">
+        <div class="sec-num">§ 07</div>
+        <div>
+          <h2>A worked <em>example</em>.</h2>
+          <div class="sec-sub">Shipping a real feature through the loop, end to end.</div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom:32px">
+        <p>To make the loop concrete, here is the harness running a feature we have actually built variants of: a <strong>clause-flagging workflow</strong> inside BetterDocs. The customer is a 200-person legal ops team. They upload an MSA, the product highlights clauses that drift from their playbook, and a reviewer approves, overrides, or escalates. Small, sharp, and representative of 80% of BetterBrain feature work.</p>
+      </div>
+
+      <div class="wk-intro">
+        <div><div class="lbl">Product</div><div class="val">BetterDocs <em>/</em> Clause Flagging</div></div>
+        <div><div class="lbl">Customer</div><div class="val">Mid-market legal ops, 200 FTE</div></div>
+        <div><div class="lbl">Scope</div><div class="val">One vertical slice, flag &rarr; review &rarr; audit</div></div>
+        <div><div class="lbl">Target</div><div class="val">Green PR by end of day three</div></div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 01<span class="big">Define</span></div>
+        <div>
+          <h3>Turning a customer ask into a spec.</h3>
+          <div class="who">Engineer + Claude Code (plan mode) &middot; ~45 min</div>
+          <p>The engineer opens Claude Code in plan mode and pastes the discovery notes from the customer workshop. The agent asks three clarifying questions (what counts as a deviation, what an escalation looks like, who audits the decisions) and drafts a spec against our template. The engineer edits one acceptance criterion and approves.</p>
+<div class="art"><span class="c"># terminal</span>
+<span class="k">$</span> claude --plan
+<span class="g">&gt;</span> /specify clause-flagging from ./workshop-notes.md
+
+<span class="c">writing .ai/specs/clause-flagging/requirement.md</span>
+<span class="c">  objective:  surface clauses that deviate from the customer playbook</span>
+<span class="c">  in-scope:   MSA upload, clause diff, reviewer decision, audit log</span>
+<span class="c">  out-scope:  bulk ingestion, redlining, e-signature</span>
+<span class="c">  success:    reviewer throughput &ge; 30 clauses/hour, &lt; 2% false-negative</span>
+<span class="c">  state:      draft &rarr; in-review</span></div>
+          <div class="out">
+            <span><b>Artifact</b><code>.ai/specs/clause-flagging/requirement.md</code></span>
+            <span><b>Gate</b>human approval before /plan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 02<span class="big">Plan</span></div>
+        <div>
+          <h3>Decomposing into verifiable tasks.</h3>
+          <div class="who">Fresh Claude Code session + <code>planning-and-task-breakdown</code> skill &middot; ~20 min</div>
+          <p>A new session (the planner never shares context with the builder) reads the approved spec and emits a task list. Each task is small, testable, and ordered by dependency. Backend contract lands first so the frontend has something to mock against.</p>
+<div class="art">.ai/specs/clause-flagging/tasks/
+  01-define-api-contract.md          <span class="c">&larr; POST /docs/:id/flags, schema, errors</span>
+  02-playbook-loader.md              <span class="c">&larr; load customer playbook from S3, cache</span>
+  03-clause-diff-service.md          <span class="c">&larr; vector + rules hybrid, returns spans</span>
+  04-flag-persistence.md             <span class="c">&larr; postgres schema, audit trigger</span>
+  05-reviewer-ui-card.md             <span class="c">&larr; accept / override / escalate</span>
+  06-audit-log-view.md               <span class="c">&larr; read-only, filterable</span>
+  07-e2e-reviewer-flow.md            <span class="c">&larr; playwright happy path</span></div>
+          <div class="out">
+            <span><b>Artifact</b>7 task files, ~100 lines each</span>
+            <span><b>Rule</b>planner &ne; builder session</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 03<span class="big">Build</span></div>
+        <div>
+          <h3>Incremental TDD, one slice at a time.</h3>
+          <div class="who">Cursor Composer + <code>test-driven-development</code> skill &middot; day one &ndash; two</div>
+          <p>The engineer opens task 01 in Cursor and drives it red-green-refactor. The <code>tdd-test-writer</code> subagent writes the contract tests first. The <code>tdd-implementer</code> writes only enough code to turn them green. A <code>PostToolUse</code> hook reruns the suite after every file edit. The engineer rarely types code directly, but reads every diff.</p>
+<div class="art"><span class="c"># loop, per task</span>
+RED    <span class="g">&rarr;</span> flag_service.test.ts  <span class="c">// 4 failing assertions</span>
+GREEN  <span class="g">&rarr;</span> flag_service.ts        <span class="c">// minimal impl, 4/4 pass</span>
+REFCTR <span class="g">&rarr;</span> extract PlaybookCache   <span class="c">// coverage held at 94%</span>
+COMMIT <span class="g">&rarr;</span> feat(flags): task 02 playbook loader</div>
+          <div class="out">
+            <span><b>Cadence</b>commit per task, thin vertical slices</span>
+            <span><b>Guardrail</b>never modify a failing test to pass it</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 04<span class="big">Review</span></div>
+        <div>
+          <h3>Two machines and a human.</h3>
+          <div class="who">CodeRabbit (record) + Claude Code review + human owner &middot; ~25 min</div>
+          <p>The engineer opens a PR. CodeRabbit posts inline suggestions and flags a missing index on <code>flags.document_id</code>. A Claude Code review pass reads the whole diff against <code>.ai/context/architecture.md</code> and notes that the new audit trigger bypasses the existing soft-delete convention. Both comments get addressed. A human teammate reviews the final diff and approves.</p>
+<div class="art"><span class="c"># PR #482 &middot; clause-flagging</span>
+<span class="k">CodeRabbit</span>     missing index on flags.document_id        <span class="g">fixed</span>
+<span class="k">CodeRabbit</span>     unchecked error in playbook loader         <span class="g">fixed</span>
+<span class="k">Claude Rev</span>     audit trigger bypasses soft-delete         <span class="g">fixed</span>
+<span class="k">Human</span>          approve &middot; prefer feature flag on rollout  <span class="g">added</span></div>
+          <div class="out">
+            <span><b>Rule</b>one review of record, not four</span>
+            <span><b>Human</b>never skipped at merge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 05<span class="big">Test</span></div>
+        <div>
+          <h3>Proving it in a real browser.</h3>
+          <div class="who">Playwright MCP + Stagehand &middot; CI run, ~6 min</div>
+          <p>Task 07 drives the reviewer through the actual UI. Stagehand steps are written in natural language, so a UI refactor later will not shatter them. The agent uploads a fixture MSA, waits for flags to render, overrides one, escalates another, and asserts the audit log.</p>
+<div class="art">act(<span class="g">"upload fixtures/msa-acme.pdf"</span>)
+wait(<span class="g">"flags list to populate"</span>)
+act(<span class="g">"override the first flag with reason 'customer exception'"</span>)
+act(<span class="g">"escalate the second flag to legal lead"</span>)
+extract(<span class="g">"audit log entries for this document"</span>)
+assert(entries.length === 2)</div>
+          <div class="out">
+            <span><b>Layer</b>80/15/5 pyramid held</span>
+            <span><b>Coverage</b>unit 94%, E2E 1 golden path</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 06<span class="big">Iterate</span></div>
+        <div>
+          <h3>A real failure, a bounded self-heal.</h3>
+          <div class="who">CI agent + human escalation &middot; 2 iterations</div>
+          <p>CI fails on a race between the playbook cache warming and the first diff request. The self-heal agent reads the failing test output, proposes a warm-up call in the service bootstrap, and pushes a fix to the branch. The second run goes green. The engineer reads the patch before approving. Total elapsed: nine minutes.</p>
+<div class="art"><span class="k">run 1</span>  FAIL  flag_service.e2e  <span class="c">// cache miss on first request</span>
+<span class="k">agent</span>  reads log, edits bootstrap.ts, pushes fix commit
+<span class="k">run 2</span>  PASS  all suites green
+<span class="c"># cap: 5 iterations then escalate. hit: 2.</span></div>
+          <div class="out">
+            <span><b>Cap</b>5 attempts, then human</span>
+            <span><b>Never</b>relax the failing test</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="pnum">Phase 07<span class="big">Ship</span></div>
+        <div>
+          <h3>Behind a flag, then to everyone.</h3>
+          <div class="who">GitHub Actions + LaunchDarkly + human owner &middot; ~10 min to canary</div>
+          <p>The merge triggers a staged deploy. The feature ships dark behind <code>clause_flagging_v1</code>. The engineer enables the flag for one internal tenant, watches metrics for an hour, then rolls out to the pilot customer. Rollback is one toggle. The spec state flips to <code>complete</code> and the ADR lands in <code>.ai/context/architecture.md</code>.</p>
+<div class="art"><span class="k">$</span> gh pr merge 482 --squash
+<span class="g">&rarr;</span> deploy staging &middot; canary 5% &middot; rollout pilot &middot; ga
+flag: clause_flagging_v1  [internal &#x2714;] [pilot &#x2714;] [ga &#x25cb;]
+spec state: approved &rarr; <span class="g">complete</span></div>
+          <div class="out">
+            <span><b>Human</b>approves every flag flip</span>
+            <span><b>ADR</b>written the same day</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull">
+        The whole loop took three days and two engineers. The harness wrote most of the code. The engineers made every decision that mattered.
+        <cite>— Retrospective note, clause-flagging v1</cite>
+      </div>
+    </section>
+
+    <!-- 08 ANTHROPIC PRIMITIVES -->
+    <section id="anthropic">
+      <div class="sec-head">
+        <div class="sec-num">§ 08</div>
+        <div>
+          <h2>Anthropic-native <em>primitives</em>.</h2>
+          <div class="sec-sub">The load-bearing pieces most teams leave implicit.</div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-bottom:32px">
+        <p>Most of what makes the harness work is not technique, it is <strong>Anthropic primitives used on purpose</strong>. These are the ten we treat as non-negotiable. Each one has a phase where it earns its keep. Promote them from habit to rule.</p>
+      </div>
+
+      <div class="prim">
+        <div class="pn">I</div>
+        <div>
+          <h4>Skill anatomy <code>skill-creator</code></h4>
+          <p>Every skill we ship is authored through <code>skill-creator</code>. Frontmatter with name, description, and trigger conditions. Rigid body: process, anti-rationalisation table, red flags, verification. Under 500 lines. Progressive disclosure means only the name and description load at session start; the body streams in when the trigger fires.</p>
+          <div class="lands"><b>Lands in</b>Skills repo row, every phase</div>
+        </div>
+        <div class="chip"><span>Skills</span><br><span>Meta</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">II</div>
+        <div>
+          <h4>Sub-agent isolation <code>Task / Explore / Plan</code></h4>
+          <p>Claude Code's sub-agents each carry their own context window. This is the mechanism that kills context rot. The planner must never share a session with the builder, and the reviewer must never share a session with either. Treat it as a contract, not a preference.</p>
+          <div class="lands"><b>Lands in</b>Plan → Build → Review boundary</div>
+        </div>
+        <div class="chip"><span>Plan</span><br><span>Build</span><br><span>Review</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">III</div>
+        <div>
+          <h4>Plan mode as a hard gate <code>ExitPlanMode</code></h4>
+          <p>Plan mode is not a habit, it is a contract. No code until the plan is approved. <code>ExitPlanMode</code> is the only path out, and it requires an explicit human yes. Anything that writes files before that gate is a bug in the harness.</p>
+          <div class="lands"><b>Lands in</b>Define → Plan → Build transition</div>
+        </div>
+        <div class="chip"><span>Plan</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">IV</div>
+        <div>
+          <h4>Deterministic hooks <code>PreToolUse / PostToolUse</code></h4>
+          <p>Stop asking the agent to remember. Wire test runs, lint, type checks, and formatters into <code>PostToolUse</code> so they execute after every edit whether the agent wants them or not. The harness enforces discipline the model cannot.</p>
+          <div class="lands"><b>Lands in</b>Build, Iterate</div>
+        </div>
+        <div class="chip"><span>Build</span><br><span>Iterate</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">V</div>
+        <div>
+          <h4>CLAUDE.md + AGENTS.md split</h4>
+          <p><code>CLAUDE.md</code> holds Claude Code specifics: slash commands, hooks, tool permissions. <code>AGENTS.md</code> is the universal fallback read by Cursor, Codex, and Gemini CLI. Keep both. Prune both. If the agent already does something right, delete the instruction.</p>
+          <div class="lands"><b>Lands in</b>Harness root</div>
+        </div>
+        <div class="chip"><span>Config</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">VI</div>
+        <div>
+          <h4>Prompt caching discipline</h4>
+          <p>The cache has a five minute TTL. A loop that sleeps 300 seconds is the worst of both worlds: it pays the cache miss without amortising it. Stay under 270s to keep the cache warm, or commit to 1200s+ to make the miss worth it. This is the single biggest cost lever in a self-heal pipeline.</p>
+          <div class="lands"><b>Lands in</b>Iterate, long-running agents</div>
+        </div>
+        <div class="chip"><span>Iterate</span><br><span>Cost</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">VII</div>
+        <div>
+          <h4>MCP as the integration spec</h4>
+          <p>Playwright MCP, Chrome DevTools MCP, Notion MCP, Linear MCP, Figma MCP — one protocol, not a plugin zoo. When we need a new integration we build it through <code>mcp-builder</code>. MCP servers are first-class harness components and they live in version control like everything else.</p>
+          <div class="lands"><b>Lands in</b>Test, Ship, Client delivery</div>
+        </div>
+        <div class="chip"><span>Test</span><br><span>Ship</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">VIII</div>
+        <div>
+          <h4>Memory tool + auto-memory</h4>
+          <p>The persistent memory store is the user-level analogue of <code>.ai/context/</code>. It survives across sessions, it is pruned on purpose, and it captures the things that do not belong in a repo (preferences, house rules, long-running project context). The capture and sprint-wrap skills are how we feed it.</p>
+          <div class="lands"><b>Lands in</b>Close-out, Onboard</div>
+        </div>
+        <div class="chip"><span>Close-out</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">IX</div>
+        <div>
+          <h4>Managed Agents API <code>/v1/agents · /v1/sessions</code></h4>
+          <p>For any production-facing agent (BetterAgent is the obvious candidate), use Anthropic's managed runtime. Do not roll your own session store, retry loop, or trajectory log. The hosted primitives handle compaction, cache, and audit. Our job is the product, not the platform.</p>
+          <div class="lands"><b>Lands in</b>Ship, BetterAgent accelerator</div>
+        </div>
+        <div class="chip"><span>Ship</span><br><span>Runtime</span></div>
+      </div>
+
+      <div class="prim">
+        <div class="pn">X</div>
+        <div>
+          <h4>Extended thinking, turned on with intent</h4>
+          <p>Extended thinking earns its cost on architecture work, eval design, adversarial review, and anything with a long horizon. It is wasted on mechanical edits and one-line fixes. Make it a per-phase decision, not a per-project one, and document which phases use it in <code>CLAUDE.md</code>.</p>
+          <div class="lands"><b>Lands in</b>Define, Plan, Review, Evals</div>
+        </div>
+        <div class="chip"><span>Define</span><br><span>Plan</span><br><span>Review</span></div>
+      </div>
+
+      <div class="pull">
+        The model is the commodity. The primitives are the product. Use them on purpose, or the harness is just a folder of good intentions.
+        <cite>— House rule</cite>
+      </div>
+    </section>
+
+    <footer>
+      <span>BetterBrain / Agentic Engineering Playbook</span>
+      <span class="mk">Vol. I — §01–§06 complete</span>
+      <span>Rev. 2026.04.14</span>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>
